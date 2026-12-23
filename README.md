@@ -90,8 +90,6 @@ GitHub Actions runs the tests, Bandit, CodeQL, pip-audit and Gitleaks on every p
 
 ## What I learned
 
-<!-- This is a starting draft. Read it, make sure you agree with it, and rewrite it in your
-     own words once you've run the bot — an interviewer will ask you about this directly. -->
 
 The main thing this project taught me is that the hard part of a queue bot isn't the queue, it's
 stopping players from gaming it. My first design let any player report the result, which is exactly
