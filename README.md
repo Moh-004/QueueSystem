@@ -90,7 +90,29 @@ GitHub Actions runs the tests, Bandit, CodeQL, pip-audit and Gitleaks on every p
 
 ## What I learned
 
-<!-- TODO: write this yourself -->
+<!-- This is a starting draft. Read it, make sure you agree with it, and rewrite it in your
+     own words once you've run the bot — an interviewer will ask you about this directly. -->
+
+The main thing this project taught me is that the hard part of a queue bot isn't the queue, it's
+stopping players from gaming it. My first design let any player report the result, which is exactly
+how real queue bots get abused: one person claims a win that didn't happen. Moving to a majority
+vote, where half the lobby plus one has to agree, fixed that but introduced new questions, like what
+counts as a majority when someone leaves, and how to stop someone voting twice.
+
+A few specific things clicked while building it:
+
+- **Keeping the rules out of the Discord layer.** Early on, the queue logic was tangled up with the
+  button handlers, which made it impossible to test. Pulling everything into `service.py` so it only
+  touches a database, not Discord, meant I could test a race condition (ten people joining a
+  four-slot queue at once) without ever connecting to Discord.
+- **Race conditions are real.** Two people clicking "Join" on the last slot at the same moment can
+  both get in if you're not careful. Serialising writes with a lock, and writing a test that
+  actually fires simultaneous joins, was the first time I'd had to think about concurrency.
+- **Least privilege in practice.** The bot only asks Discord for the permissions it needs, and
+  blocks mass pings globally, so even a bug can't turn it into a tool for spamming a server.
+
+If I rebuilt it, I'd add per-queue ratings from the start, and I'd think harder about what happens
+when players disagree, since the admin override is a bit of a blunt instrument.
 
 ## To do
 
